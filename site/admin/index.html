@@ -334,8 +334,20 @@ function render() {
       [{ label: "A · playbook", desc: "vslEmbed", rows: oA, on: config.split.vslB < 50, tot: vslTot }, { label: "B · Paizão", desc: "vslEmbedB", rows: oB, on: config.split.vslB >= 50, tot: vslTot }], vslRows,
       `CVR de venda por VSL fica no bloco Vendas quando o webhook estiver ligado (a venda leva <code>ab</code> na URL do checkout).`, splitCtl("vslB", "quem vê a VSL B"))}
 
+    ${FUNIL === "sangue" ? (() => {
+      const U = [["up1", "Acelerador", "up1 acelerador", "down1 acelerador"], ["up2", "Intestino", "up2 intestino", "down2 intestino"], ["up3", "Família", "up3 familia", "down3 familia"]];
+      const ok = (p) => approved.filter(x => x.product === p);
+      const linhas = U.map(([k, nome, pu, pd]) => { const v = rows.filter(s => s[k + "_viewed"]).length, c = rows.filter(s => s[k + "_clicked"]).length, r = rows.filter(s => s[k + "_recusado"]).length, dc = rows.filter(s => s[k + "_downClicked"]).length, su = ok(pu), sd = ok(pd), val = [...su, ...sd].reduce((a, x) => a + (+x.value || 0), 0);
+        return `<tr><td><b>${k}</b> · ${nome}</td><td class="num">${N(v)}</td><td class="num">${N(c)} <span class="s">${v ? P(pct(c, v)) : "–"}</span></td><td class="num">${N(r)}</td><td class="num">${N(dc)}</td><td class="num"><b>${N(su.length)}</b> + ${N(sd.length)} down</td><td class="num">${v ? P(pct(su.length + sd.length, v)) : "–"}</td><td class="num">${BRL(val)}</td></tr>`; }).join("");
+      const bumps = {}; approved.forEach(x => (x.bumps || []).forEach(b => { bumps[b.name] = bumps[b.name] || { n: 0, v: 0 }; bumps[b.name].n++; bumps[b.name].v += +b.price || 0; }));
+      const front = approved.filter(x => x.product === "principal" || x.product === "backredirect").length;
+      return `<div class="card"><h2>Upsells e order bumps <span>· pós-compra 1 clique (Kirvano) + bumps do checkout</span></h2>
+        <div class="scroll"><table><thead><tr><th>Página</th><th>Viram</th><th>Clicaram sim</th><th>Recusaram</th><th>Clicaram down</th><th>Vendas</th><th>Conv.</th><th>Receita</th></tr></thead><tbody>${linhas}</tbody></table></div>
+        <p class="qtitle">Order bumps <span>· ${N(front)} compras do front</span></p><div class="rows">${Object.entries(bumps).sort((a, b) => b[1].n - a[1].n).map(([k, o]) => `<div class="row"><span class="lbl">${esc(k)}</span>${hbar(o.n, front)}<span class="v num"><b>${N(o.n)}</b><span>${P(pct(o.n, front))} · ${BRL(o.v)}</span></span></div>`).join("") || `<div class="empty">sem bump na janela</div>`}</div>
+        <p class="foot">"Viram" conta a partir de 30/11 (antes a página de upsell não achava a sessão do lead). Vendas vêm do webhook da Kirvano.</p></div>`; })() : ""}
+
     <div class="card">
-      <h2>Backredirect · /back <span>· apertou "voltar" na oferta → presente ${FUNIL === "sangre" ? "US$ 9.99" : "R$ 24,90"}</span></h2>
+      <h2>Backredirect · /back <span>· apertou "voltar" na oferta → presente ${FUNIL === "sangre" ? "US$ 9.99" : "R$ 14,90"}</span></h2>
       <p class="exp">Modelo BumbumFlix <code>/back/</code>: na oferta, "voltar" cai na <code>/back/</code> (cupom); lá, "voltar" de novo ou sair vai direto pro checkout (<code>src=bk-bk</code>). UTMs vão junto (localStorage), então a venda do back não vira "(sem origem)" como no Paizão.</p>
       <div class="tiles">
         ${tile(N(bk.left), "Apertaram voltar na oferta", `${P(pct(bk.left, off))} · ${N(bk.left)} / ${N(off)} · de quem chegou na oferta`)}

@@ -154,7 +154,7 @@ if (TIPO) document.querySelectorAll(".tipo").forEach(e => e.textContent = "🩸 
 /* Firestore: marca na mesma sessão do funil */
 let DB = null;
 (function () {
-  const sid = Q.get("sid"); if (!sid || !CONFIG.firebase.apiKey) return;
+  let sid = Q.get("sid"); try { sid = sid || localStorage.getItem("tds_sid"); } catch (e) {} if (!sid || !CONFIG.firebase.apiKey) return;
   const load = (s) => new Promise((r, j) => { const e = document.createElement("script"); e.src = s; e.onload = r; e.onerror = j; document.head.appendChild(e); });
   const ready = (async () => { const v = "10.12.0"; await load(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`); await load(`https://www.gstatic.com/firebasejs/${v}/firebase-auth-compat.js`); await load(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`); firebase.initializeApp(CONFIG.firebase); await firebase.auth().signInAnonymously(); return firebase.firestore(); })().catch(() => null);
   DB = { write: (patch) => ready.then(db => { if (db) db.collection("sessions").doc(sid).set({ ...patch, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(() => {}); }) };
