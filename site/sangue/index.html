@@ -687,7 +687,7 @@ const STEPS = [
         <li><i>✓</i><span>Você <b>come à vontade</b> e emagrece sem passar fome</span></li></ul></div>
     </div>
     ${cul ? `<div class="al red">⚠️ Você marcou que come <b>${cul}</b> quase todo dia. ${P.culpados().length > 1 ? "Tudo isso está" : "Isso está"} na lista do que o tipo ${t} rejeita.</div>` : ""}
-    <p class="small"><b>Por isso você faz dieta certinha e nada acontece. A dieta não era pro seu sangue.</b> Nas próximas perguntas eu monto o seu cardápio, feito só pro seu tipo e pro seu corpo.</p>
+    <p class="small"><b>Por isso você faz dieta certinha e nada acontece. A dieta não era pro seu sangue.</b> E é por isso que nem a caneta de mil reais resolve: ela corta a fome, mas a comida que trava o seu sangue continua no prato. Nas próximas perguntas eu monto o seu cardápio, feito só pro seu tipo e pro seu corpo.</p>
     ${img(A.pratoProduto, "prato montado pro tipo " + t, "16/9")}
     ${btn("Entendi, continuar →", "pulse")}`; } },
 
@@ -806,14 +806,15 @@ const STEPS = [
     const ben = P.beneficio();
     // [título, descrição, emoji, valor, índice da foto em A.argumentos]
     const principal = [
-      [`Lista Verde e Vermelha do tipo ${t}`, "Tudo que o seu sangue aceita e tudo que ele rejeita, com os nomes que você encontra no mercado.", "🩸", 37, 0],
-      [`Cardápio de 30 dias pro tipo ${t}`, "Café, almoço, lanche e jantar montados, com porções pro seu peso. É só abrir o app e seguir.", "🍽️", 57, 1],
+      [`Receita do Sangue tipo ${t}`, "A receita feita só com o que o seu tipo aceita, pra tomar antes do almoço. Cada tipo tem a sua.", "🧪", 27, 2],
+      [`Lista Verde e Vermelha do tipo ${t}`, "Tudo que o seu sangue aceita e tudo que ele rejeita, com os nomes que você encontra no mercado.", "🩸", 27, 0],
+      [`Cardápio de 30 dias pro tipo ${t}`, "Café, almoço, lanche e jantar montados, com porções pro seu peso. É só abrir o app e seguir.", "🍽️", 47, 1],
       ["Lista de compras pronta", "Pra ir ao mercado sem errar e gastar menos do que você gasta hoje.", "🛒", 17, 3],
     ];
     const bonus = [
       ["Receita Desincha 7 Dias", "Acelera a saída do inchaço na primeira semana, feita com o que o seu tipo aceita.", "🥗", 27, 2, true],
       ["Anti Efeito Sanfona", "O que fazer depois dos 30 dias pra o peso não voltar.", "🔁", 27, 4],
-      ["Grupo VIP + Suporte no WhatsApp", "Pra tirar dúvida, postar resultado e não desistir no meio.", "💬", 32, 5],
+      ["Grupo VIP + Suporte no WhatsApp", "Pra tirar dúvida, postar resultado e não desistir no meio.", "💬", 27, 5],
     ];
     const totalVal = [...principal, ...bonus].reduce((a, x) => a + x[3], 0);
     const item = (x, isBonus) => `<div class="stk ${isBonus ? "bn" : ""}"><div class="si">${A.argumentos[x[4]] ? `<img src="${A.argumentos[x[4]]}" alt="">` : x[2]}</div><div class="st">${isBonus ? `<span class="tag">🎁 BÔNUS${x[5] ? " DO TIMER" : ""}</span>` : ""}<b>${x[0]}</b><p>${x[1]}</p><span class="sv">${isBonus ? `<s>R$ ${x[3]}</s> <em>GRÁTIS</em>` : `Valor: R$ ${x[3]}`}</span></div></div>`;

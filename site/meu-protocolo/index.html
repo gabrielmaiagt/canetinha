@@ -368,6 +368,12 @@ function setup() {
   draw();
 }
 
+const RECEITA_SANGUE = {
+  O: "100 ml de água morna, suco de 1 limão, 1 colher (chá) de gengibre ralado, 1 pitada de cúrcuma e 1 pitada de pimenta-do-reino. Mistura e toma num gole.",
+  A: "100 ml de água morna, 1 colher (chá) de linhaça hidratada na noite anterior, suco de meio limão e 3 folhas de hortelã amassadas. Mistura e toma.",
+  B: "100 ml de água, 2 colheres (sopa) de mamão, 1 rodela de gengibre e suco de meio limão. Bate no liquidificador e toma sem coar.",
+  AB: "100 ml de água, 1 kiwi, 1 colher (chá) de chia hidratada e suco de meio limão. Bate e toma sem coar.",
+};
 const TABS = {
   hoje() {
     const d = diaAtual(), c = cardapio(d), f = S.feitos[d] || {}, n = METAS.filter((m) => f[m[0]]).length;
@@ -378,6 +384,8 @@ const TABS = {
       <div><b>${n === METAS.length ? "Dia completo! 🎉" : "Suas metas de hoje"}</b><span>${saiu ? `Você já eliminou <b>${saiu.toFixed(1).replace(".", ",")} kg</b>` : "Marca cada uma conforme for fazendo"}</span></div></div>
       ${METAS.map(([k, t, s]) => `<div class="task ${f[k] ? "on" : ""}" data-k="${k}"><span class="ck">${f[k] ? "✓" : ""}</span><div class="tt">${t}${s ? `<small>${s}</small>` : ""}</div></div>`).join("")}
     </div>
+    <h2>🧪 Sua Receita do Sangue tipo ${S.tipo}</h2>
+    <div class="card flat"><p style="margin:0 0 6px;color:var(--ink);font-weight:600">${RECEITA_SANGUE[S.tipo] || RECEITA_SANGUE.O}</p><p class="small" style="margin:0">Tome todo dia, 20 minutos antes do almoço. Só leva o que o seu tipo aceita.</p></div>
     <h2>🎯 Missão do dia</h2>
     <div class="card flat"><p style="margin:0;color:var(--ink);font-weight:600">${MISSOES[d - 1]}</p></div>
     <h2>🍽️ O que comer hoje</h2>
