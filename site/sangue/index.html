@@ -381,9 +381,9 @@ const CONFIG = {
   produto:  "Dieta do Sangue",
   avatar:   "Fabiana",
   crn:      "",
-  price:    "19,90",
+  price:    "27,90",
   priceBefore: "197,00",
-  parcelas: "9x de R$ 2,89",
+  parcelas: "em até 12x no cartão",
   vagas:    7,
   timerSeconds: 600,
   vslCtaAt: 95,
@@ -605,13 +605,14 @@ const SIM_NAO = (key, q, sub, opts) => ({ id: key, skip: () => TIPOS[S.a.tipo], 
 const STEPS = [
   ...(ENTRY === "landing" ? [LANDING] : []),
 
-  /* 01 — quantos kg (1ª tela, igual à Canetinha) */
-  { id: "meta", title: "Pra começar: quantos quilos você quer <span class='hl'>eliminar</span>?",
-    ...list("meta", [{ l: "Até 5 kg" }, { l: "De 6 a 10 kg" }, { l: "De 11 a 19 kg" }, { l: "20 kg ou mais" }]) },
-
   /* 02 — TIPO SANGUÍNEO (o dado que personaliza o funil inteiro) */
   { id: "tipo", title: "Qual é o seu <span class='hl'>tipo sanguíneo</span>?", sub: "O seu tipo define quais alimentos o seu corpo aceita. Não precisa do + ou −, só a letra.",
     ...list("tipo", [{ l: "Tipo O", v: "O" }, { l: "Tipo A", v: "A" }, { l: "Tipo B", v: "B" }, { l: "Tipo AB", v: "AB" }, { l: "Não sei o meu tipo", s: "Sem problema, a gente descobre o seu perfil provável", v: "nao" }]) },
+
+  /* 02 — quantos kg (veio depois do tipo, que casa com o anúncio) */
+  { id: "meta", title: "Agora: quantos quilos você quer <span class='hl'>eliminar</span>?",
+    ...list("meta", [{ l: "Até 5 kg" }, { l: "De 6 a 10 kg" }, { l: "De 11 a 19 kg" }, { l: "20 kg ou mais" }]) },
+
 
   /* 02b — só pra quem não sabe: 3 sinais do corpo → tipo provável */
   SIM_NAO("sinalPao", "Sem problema. 3 perguntas rápidas: <span class='hl'>pão e macarrão</span> te deixam inchada?", "Pensa em como a barriga fica umas 2 horas depois.",
